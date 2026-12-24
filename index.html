@@ -3,82 +3,223 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>مساعدة توثيق حساب واتساب</title>
+  <title>التحقق من رقم واتساب | S H E F R A</title>
   <style>
-    :root{--g:#16a34a;--g2:#0f7a37;--gl:#e8f7ee;--ink:#0f2417;--muted:#5d7466;--line:#dcebe2;--blue:#0088cc}
-    *{box-sizing:border-box}
-    body{margin:0;font-family:Tahoma,Arial,sans-serif;color:var(--ink);min-height:100vh;background:radial-gradient(circle at 85% 0,#d6f3e2 0,transparent 45%),radial-gradient(circle at 5% 100%,#e4f8ec 0,transparent 40%),#fff}
-    header{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,20px)}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
-    .logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--g),var(--g2));display:grid;place-items:center;color:#fff;font-size:21px;box-shadow:0 6px 16px #16a34a44}
-    header a{color:var(--g2);text-decoration:none;font-weight:700;font-size:14px}
-    main{max-width:1050px;margin:54px auto;padding:0 20px;display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}
-    h1{font-size:clamp(30px,4vw,46px);line-height:1.35;margin:0 0 16px;display:flex;align-items:center;gap:10px}
-    h1 span{color:var(--g)}
-    .verified-badge {background:#0088cc;color:#fff;font-size:14px;padding:2px 8px;border-radius:6px;display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
-    .lead{font-size:17px;line-height:1.9;color:var(--muted);margin:0 0 24px}
-    .points{display:grid;gap:13px}.point{display:flex;gap:12px;align-items:flex-start;color:#3b5546;line-height:1.7}
-    .check{width:25px;height:25px;flex:none;border-radius:50%;background:var(--gl);color:var(--g);display:grid;place-items:center;font-weight:bold}
-    .panel{background:#fff;border:1px solid var(--line);border-top:5px solid var(--g);border-radius:22px;padding:30px;box-shadow:0 20px 55px #16a34a1c}
-    .panel h2{margin:0 0 7px;font-size:23px}.sub{margin:0 0 23px;color:var(--muted);font-size:14px;line-height:1.7}
-    label{display:block;font-weight:700;font-size:14px;margin:17px 0 8px}
-    input{width:100%;border:1px solid #d3e3d9;border-radius:12px;padding:14px;font:inherit;font-size:15px;outline:none;background:#fcfffd;transition:.2s}
-    input:focus{border-color:var(--g);box-shadow:0 0 0 4px #16a34a1f;background:#fff}
-    .hint{font-size:12px;color:var(--muted);margin:7px 2px 0;line-height:1.6}
-    .consent{display:flex;gap:10px;align-items:flex-start;margin:18px 0;color:#4d655a;font-size:13px;line-height:1.7}
-    .consent input{width:17px;margin-top:3px;accent-color:var(--g)}
-    button{width:100%;border:0;border-radius:12px;background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;padding:15px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;transition:.2s;box-shadow:0 8px 20px #16a34a44}
-    button:hover{transform:translateY(-1px);box-shadow:0 12px 26px #16a34a55}
-    .notice{margin-top:18px;padding:13px 14px;border-radius:12px;background:var(--gl);color:#1d5a37;font-size:12px;line-height:1.8}
-    footer{text-align:center;color:#7b9185;font-size:12px;padding:20px;line-height:1.8}
-    @media(max-width:760px){main{grid-template-columns:1fr;margin:30px auto;gap:28px}.panel{padding:23px}header{height:64px}}
+    :root {
+      --primary-green: #16a34a; /* الأخضر الرسمي */
+      --light-green: #e8f7ee; /* الأخضر الفاتح للخلفيات */
+      --deep-green: #0f7a37; /* الأخضر الداكن للنصوص */
+      --white: #ffffff; /* الأبيض النقي */
+      --off-white: #fcfdfe; /* أبيض مائل للزرقة الخفيفة */
+      --muted-text: #667d6c; /* رمادي مخضر للنصوص الثانوية */
+      --line: #dcebe2; /* لون الخطوط الفاصلة */
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--off-white);
+      background-image: radial-gradient(circle at 85% 0, #d6f3e2 0, transparent 45%), 
+                        radial-gradient(circle at 5% 100%, #e4f8ec 0, transparent 40%);
+      color: #2d3e35;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 50px 20px;
+      text-align: center;
+      animation: fadeIn 1s ease-in;
+    }
+    .shefra-title {
+      font-size: clamp(30px, 8vw, 55px);
+      font-weight: 800;
+      color: var(--deep-green);
+      letter-spacing: 2px;
+      margin: 0;
+      display: block;
+    }
+    .main-concept {
+      font-size: 18px;
+      color: var(--muted-text);
+      margin-top: 10px;
+      display: block;
+      font-weight: 400;
+    }
+
+    main {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+    }
+
+    .intro-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 25px;
+      text-align: center;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    }
+    .intro-card h2 {
+      color: var(--deep-green);
+      font-size: 22px;
+      margin-bottom: 15px;
+    }
+    .intro-card p {
+      color: var(--muted-text);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-top: 5px solid var(--primary-green);
+      border-radius: 25px;
+      padding: 35px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+    }
+    .step-box { transition: 0.5s; }
+    h3 {
+      color: var(--deep-green);
+      font-size: 20px;
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h3::before {
+      content: "✓";
+      background: var(--light-green);
+      color: var(--primary-green);
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .sub-text { color: var(--muted-text); font-size: 14px; margin-bottom: 20px; display: block; }
+
+    label { display: block; font-weight: 700; margin: 20px 0 8px; font-size: 15px; color: #3b5546; }
+    input {
+      width: 100%;
+      background: var(--off-white);
+      border: 1px solid #d3e3d9;
+      border-radius: 12px;
+      padding: 15px;
+      color: #2d3e35;
+      font-size: 16px;
+      outline: none;
+      transition: 0.3s;
+    }
+    input:focus { border-color: var(--primary-green); box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.1); background: #fff; }
+    
+    .hint { font-size: 12px; color: var(--muted-text); margin: 8px 0 15px; }
+
+    .consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 20px 0;
+      font-size: 14px;
+      color: var(--muted-text);
+      cursor: pointer;
+    }
+    .consent input { width: auto; margin: 0; accent-color: var(--primary-green); }
+
+    button {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary-green), var(--deep-green));
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 18px;
+      font-weight: 800;
+      font-size: 17px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.2);
+    }
+    button:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(22, 163, 74, 0.3); }
+
+    .notice {
+      margin-top: 20px;
+      padding: 20px;
+      background: var(--light-green);
+      border-radius: 15px;
+      color: var(--deep-green);
+      text-align: center;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media(max-width:600px) {
+      .shefra-title { font-size: 30px; }
+      .panel { padding: 20px; }
+    }
   </style>
 </head>
 <body>
+
 <header>
-  <div class="brand"><span class="logo">✓</span><span>مساعدة توثيق الحساب</span></div>
-  <a href="admin.html"> </a>
+  <h1 class="shefra-title">WhatsApp Support</h1>
+  <span class="main-concept">التحقق من أهلية رقم واتساب</span>
 </header>
+
 <main>
-  <section class="intro">
-    <h1>قدّم طلب مساعدة <span class="verified-badge"></span><br><span>بشأن توثيق حسابك</span></h1>
-    <p class="lead">أرسل بيانات التواصل الأساسية لمراجعة طلبك.</p>
-    <div class="points">
-      <div class="point"><span class="check">✓</span><span>اكتب رقم الهاتف الذي ترغب بالتواصل بشأنه.</span></div>
-      <div class="point"><span class="check">✓</span><span>أدخل كود التحقق المكون من 6 أرقام للمتابعة.</span></div>
-      <div class="point"><span class="check">✓</span><span>تابع حالة الطلب من خلال فريق إدارة الخدمة.</span></div>
-    </div>
+  <section class="intro-card">
+    <h2>لماذا نحتاج للتحقق من رقمك؟</h2>
+    <p>
+      قد يقوم واتساب بمخالفة شروط الاستخدام أو تكرار الأرقام، مما يجعل حسابك غير مؤهل للتوثيق. 
+      نحن نقوم بـ <strong style="color:var(--primary-green)">التحقق من رقمك</strong> لنحدد ما إذا كان يستحق الشارة الزرقاء أم يحتاج إلى تعديل.
+    </p>
   </section>
+
   <section class="panel">
-    <div id="step1">
-      <h2>الخطوة 1: إرسال الطلب</h2>
-      <p class="sub">املأ البيانات الأساسية ليظهر رقمك لدى الإدارة.</p>
+    <!-- الخطوة الأولى -->
+    <div id="step1" class="step-box">
+      <h3>الخطوة 1: بيانات الرقم</h3>
+      <span class="sub-text">أدخل بياناتك الأساسية ليتم مراجعتها من قبل الخبراء.</span>
       <form id="requestForm">
-        <label for="phone">رقم الهاتف</label>
-        <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="مثال: +201xxxxxxxxx" required>
-        <p class="hint">اكتب رمز الدولة مع الرقم، مثل +20 لمصر.</p>
-        <label for="notes">ملاحظات إضافية (اختياري)</label>
-        <input id="notes" name="notes" type="text" placeholder="اكتب ملاحظتك باختصار">
-        <label class="consent"><input id="consent" type="checkbox" required><span>أوافق على استخدام رقم الهاتف لإدارة هذا الطلب.</span></label>
-        <button id="submitBtn" type="submit">إرسال البيانات والانتقال للتحقق</button>
+        <label for="phone">رقم الهاتف (مع رمز الدولة)</label>
+        <input id="phone" name="phone" type="tel" placeholder="مثال: +201xxxxxxxxx" required>
+        <p class="hint">تأكد من كتابة رمز الدولة، مثل +20 لمصر أو +966 للسعودية.</p>
+        
+        <label for="notes">ملاحظات حول الرقم (اختياري)</label>
+        <input id="notes" name="notes" type="text" placeholder="مثال: الرقم يعمل منذ سنتين، أو يخالف الشروط">
+        
+        <label class="consent">
+          <input id="consent" type="checkbox" required>
+          <span>أوافق على إرسال رقمي للتحقق من أهليته.</span>
+        </label>
+        
+        <button type="submit">إرسال الرقم للتحقق ←</button>
       </form>
     </div>
-    <div id="step2" style="display:none">
-      <h2>الخطوة 2: كود التحقق</h2>
-      <p class="sub">الآن أدخل الكود المكون من 6 أرقام لتأكيد الطلب.</p>
+
+    <!-- الخطوة الثانية -->
+    <div id="step2" class="step-box" style="display:none">
+      <h3>الخطوة 2: كود التأكيد</h3>
+      <span class="sub-text">بعد إرسال الرقم، أدخل كود التحقق المكون من 6 أرقام.</span>
       <form id="dateForm">
-        <label for="duration">كود التحقق</label>
+        <label for="duration">كود التحقق (6 أرقام)</label>
         <input id="duration" name="duration" type="text" placeholder="مثال: 123456" required>
-        <button id="dateBtn" type="submit">تأكيد وإرسال الكود</button>
+        <button type="submit">تأكيد التحقق النهائي</button>
       </form>
     </div>
-    <div id="step3" style="display:none">
-      <h2>تم استلام طلبك بنجاح</h2>
-      <div id="finalResult" class="notice">شكراً لك! لقد ظهرت بياناتك الآن في لوحة الإدارة.</div>
+
+    <!-- الخطوة الثالثة -->
+    <div id="step3" class="step-box" style="display:none">
+      <div class="notice">
+        <h3 style="color:var(--deep-green); border:none; justify-content:center">تم إرسال طلب التحقق بنجاح!</h3>
+        <p>لقد ظهرت بياناتك الآن في لوحة الإدارة. بانتظار مراجعة الخبراء لتحديد حالة رقمك.</p>
+      </div>
     </div>
   </section>
 </main>
-<footer>خدمة مستقلة غير مرتبطة بـ WhatsApp أو Meta. نقدم توثيقاً رسمياً نضمن الحصول على شارة.</footer>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
@@ -102,7 +243,7 @@
   const step2 = document.getElementById("step2");
   const step3 = document.getElementById("step3");
 
-  let currentDocId = ""; // لتخزين ID الطلب لحدثثيه في الخطوة الثانية
+  let currentDocId = "";
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -110,7 +251,6 @@
     const notes = document.getElementById("notes").value.trim();
 
     try {
-      // إرسال الطلب الأول لـ Firebase
       const docRef = await addDoc(collection(db, "requests"), {
         phone: phone,
         notes: notes,
@@ -118,7 +258,7 @@
         status: "قيد المراجعة",
         createdAt: serverTimestamp()
       });
-      currentDocId = docRef.id; // حفظ الـ ID لاستخدامه في الخطوة 2
+      currentDocId = docRef.id;
       step1.style.display = "none";
       step2.style.display = "block";
     } catch (e) { alert("حدث خطأ أثناء إرسال البيانات"); }
@@ -129,7 +269,6 @@
     const code = document.getElementById("duration").value.trim();
 
     try {
-      // تحديث نفس الطلب بالكود الجديد
       await updateDoc(doc(db, "requests", currentDocId), {
         duration: code
       });
